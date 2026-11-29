@@ -74,8 +74,7 @@ erDiagram
     DATES ||--o{ INVOICES : "invoice date"
     DATES ||--o{ CREDIT_NOTES : "credit date"
 ```
-
-> 📸 *Add a screenshot of your Power BI Model view here:* `![Data model](images/data-model.png)`
+<img width="640" height="351" alt="Screenshot 2026-11-29 152615" src="https://github.com/user-attachments/assets/d262b81f-9003-4ae9-86bf-ad56b7119b7f" />
 
 ---
 
@@ -148,9 +147,11 @@ ORDER BY pending_balance DESC;
 
 The report has **two pages**, both in a consistent mint-green theme with KPI cards at the top.
 
-> 📸 *Add screenshots here:*
-> `![Page 1](images/page1-invoice-payment-performance.png)`
-> `![Page 2](images/page2-credit-note-analytics.png)`
+
+<img width="533" height="301" alt="Screenshot 2026-11-29 152429" src="https://github.com/user-attachments/assets/f868a289-ecc3-477b-aee0-49c26c26b883" />
+
+<img width="534" height="346" alt="Screenshot 2026-11-29 152442" src="https://github.com/user-attachments/assets/7d603bc4-4ea1-43b6-acf4-d95e1416e691" />
+
 
 ### 📄 Page 1: Invoice & Payment Performance
 
@@ -192,7 +193,12 @@ These are the measures built in the model:
 | `credit_notes` | `Total Credit Notes` · `Total Credit Note Amount` · `Refund Amount` · `Discount Amount` · `Adjustment Amount` |
 
 <details>
-<summary><b>👉 Example DAX (replace with your exact formulas)</b></summary>
+<summary><b>👉 Example DAX
+    
+    Total Amount Paid = CALCULATE(
+    SUM(Invoices[amount]),
+    Invoices[status] = "paid")
+</b></summary>
 
 ```DAX
 Total Invoice Amount = SUM ( invoices[amount] )
@@ -212,32 +218,38 @@ Pending Balance = [Total Invoice Amount] - [Total Amount Paid]
 ---
 
 ## 💡 Key Findings
+**1️⃣ Billing & Cash Flow**
+- Vendors billed a total of 309.60K across 95 invoices, with an average invoice of 3.26K.
+- 236.03K has been paid, leaving 43.38K pending, of which 30.20K is already overdue.
+- 👉 So what? Overdue balances are the first thing a finance team should chase to protect vendor relationships.
+  
+**2️⃣ Vendor Concentration**
+Your vendor chart shows these leading vendors:
+- Granite Digital: 52K
+- Bright Group: 47K
+- Blue Group: 38K
+The total billing percentage is approximately 16.80% for Granite Digital, and the top three together account for approximately 44.25%.
+- The top vendor, Granite Digital, accounts for 16.80% of total billing.
+- The top 3 vendors together make up 44.25%.
+- 👉 So what? Heavy reliance on a few suppliers is a dependency risk worth monitoring.
+Note: These percentages use the rounded vendor-chart values and the 309.60K invoice total.
 
-> 📝 **Fill-in note:** insights below are structured around what each visual answers. Replace the `___` blanks with the actual numbers from your dashboard before publishing. Specific numbers make a README far more convincing to recruiters.
-
-### 1️⃣ Billing & Cash Flow
-- Vendors billed a total of **`___`** across **`___`** invoices, with an average invoice of **`___`**.
-- **`___`** has been paid, leaving **`___`** pending, of which **`___`** is already **overdue**.
-- 👉 *So what?* Overdue balances are the first thing a finance team should chase to protect vendor relationships.
-
-### 2️⃣ Vendor Concentration
-- The top vendor, **`___`**, accounts for **`___%`** of total billing.
-- The top 3 vendors together make up **`___%`**.
-- 👉 *So what?* Heavy reliance on a few suppliers is a dependency risk worth monitoring.
-
-### 3️⃣ Payment Behaviour
-- The most-used payment method is **`___`** (**`___`** payments), followed by **`___`**.
-- **`___%`** of payments are `___` (paid / pending / failed), as shown in the payment status pie chart.
-- 👉 *So what?* Preferred methods help decide where to invest in payment processing.
-
-### 4️⃣ Time Trends
-- Invoice amounts peaked in **`___`** and were lowest in **`___`**.
-- Credit-note activity peaked in **`___`**.
-- 👉 *So what?* Seasonal peaks help forecast cash needs.
-
-### 5️⃣ Credit Notes & Adjustments
-- **`___`** credit notes worth **`___`** were issued, split into refunds (**`___`**), discounts (**`___`**) and adjustments (**`___`**).
-- The most common reason for a credit note is **`___`**.
+**3️⃣ Payment Behaviour**
+- The most-used payment method is Credit Card (103 payments), followed by Crypto (26 payments).
+- 72.73% of payments are completed, as shown in the payment status pie chart.
+- 👉 So what? Preferred methods help decide where to invest in payment processing.
+  
+**4️⃣ Time Trends**
+- Invoice amounts peaked in January and were lowest in April.
+- Credit-note amount activity peaked in November, based on the Credit Amount over Time chart.
+- 👉 So what? Seasonal peaks help forecast cash needs and prepare for fluctuations in billing and adjustments.
+  
+**5️⃣ Credit Notes & Adjustments**
+- 61 credit notes worth 116.68K were issued, split into:
+  - Refunds: 46.47K
+  - Discounts: 36.83K
+  - Adjustments: 33.38K
+- The most common reason for a credit note is Refund (24 credit notes, 39.34%).
 - 👉 *So what?* Frequent credit notes for the same reason point to a fixable root cause, such as billing errors or returns.
 
 ---
