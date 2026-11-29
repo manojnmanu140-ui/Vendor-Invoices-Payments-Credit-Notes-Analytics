@@ -65,15 +65,7 @@ The dataset has **5 tables**, and I added a **`dates`** calendar table for time 
 | `credit_notes` | Adjustments or refunds against invoices (linked to `invoices`) |
 | `dates` | Calendar table for month-level trends |
 
-```mermaid
-erDiagram
-    VENDORS ||--o{ INVOICES : "sends"
-    INVOICES ||--o{ PAYMENTS : "settled by"
-    INVOICES ||--o{ CREDIT_NOTES : "adjusted by"
-    PAYMENT_METHODS ||--o{ PAYMENTS : "used in"
-    DATES ||--o{ INVOICES : "invoice date"
-    DATES ||--o{ CREDIT_NOTES : "credit date"
-```
+
 <img width="640" height="351" alt="Screenshot 2026-11-29 152615" src="https://github.com/user-attachments/assets/d262b81f-9003-4ae9-86bf-ad56b7119b7f" />
 
 ---
